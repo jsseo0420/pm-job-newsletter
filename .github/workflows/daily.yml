@@ -1,0 +1,29 @@
+name: daily-newsletter
+
+on:
+  schedule:
+    - cron: "0 10 * * *"    # UTC 10:00 = 한국 19:00 (매일 저녁)
+  workflow_dispatch:        # Actions 화면의 Run workflow 버튼
+    inputs:
+      dry_run:
+        description: "보내지 않고 출력만 (1) / 실제 발행 (0)"
+        default: "1"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20     # 응답이 없으면 20분 뒤에 멈춘다
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python newsletter.py
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SARAMIN_ACCESS_KEY: ${{ secrets.SARAMIN_ACCESS_KEY }}
+          # 예약 실행은 실제 발행, 버튼 실행은 입력값 (기본 1 = dry run)
+          DRY_RUN: ${{ github.event_name == 'schedule' && '0' || inputs.dry_run }}

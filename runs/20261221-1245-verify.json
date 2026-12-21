@@ -1,0 +1,269 @@
+[
+  {
+    "id": "gh:8466099",
+    "company": "쿠팡",
+    "title": "Senior Product Manager (Eats Merchant)",
+    "rounds": [
+      {
+        "attempt": 0,
+        "problems": [
+          "[코드] 근거 구절 1개가 원문에 없음: 「Coupang Eats / Rocket Now Merchant Produ」"
+        ],
+        "card": {
+          "summary": "쿠팡 Eats Merchant Product 팀은 레스토랑 및 카페를 위한 주문 및 매장 관리 모바일/웹 앱과 백오피스 시스템을 개발하고 관리하는 제품 관리자를 찾고 있다.",
+          "must": [
+            "제품 관리 경력 최소 5년 이상",
+            "강력한 제품 비전 개발 및 실행 경험",
+            "크로스펑셔널 팀과 협업 및 다중 프로젝트 관리 능력"
+          ],
+          "nice": [
+            "소비자 대상 제품 론칭 경험",
+            "이커머스, 마켓플레이스, 물류 경험"
+          ],
+          "why": "5~6년차 웹·앱 서비스 기획 경력자에게 쿠팡 Eats의 메르찬트 경험 전반을 담당하는 제품 관리자 역할은 자신의 제품 비전 수립, 데이터 기반 문제 해결 능력, 다양한 팀과 협업 경험을 어필할 수 있는 자리다. 특히, 사용자의 목소리를 반영해 매장과 메뉴 관리 앱부터 백오피스 계약 및 정산시스템까지 폭넓은 상품 개발 경험을 강조하면 좋다.",
+          "evidence": [
+            "Coupang Eats / Rocket Now Merchant Product team builds: Mobile (iOS/Android) and Windows apps for in-store order management, Mobile and Web apps for store/menu management",
+            "Minimum 5 years of experience in product management, including developing, delivering, and executing on a strong product vision",
+            "Demonstrated ability to work with cross-functional teams and manage multiple projects",
+            "Experience in launching consumer-facing products",
+            "E-commerce, marketplace, or logistics experience",
+            "Bilingual fluency in Korean and English"
+          ]
+        }
+      },
+      {
+        "attempt": 1,
+        "problems": [],
+        "card": {
+          "summary": "쿠팡 이츠와 로켓 나우의 가맹점용 모바일(iOS/안드로이드) 및 윈도우 앱, 웹앱 개발과 백오피스 시스템(계약, 정산 등)을 기획 및 관리하는 시니어 프로덕트 매니저 모집",
+          "must": [
+            "최소 5년 이상의 프로덕트 매니지먼트 경력 보유",
+            "내부 및 외부 이해관계자와 협업하여 가맹점 파트너를 위한 사용자 경험(UX) 설계 및 개선",
+            "제품 비전, 전략, 로드맵 및 KPI 수립과 전 제품 라이프사이클 관리(요구사항 작성, 유즈케이스 정의, 성공 지표 설정)"
+          ],
+          "nice": [
+            "소비자 대상 제품 출시 경험",
+            "전자상거래, 마켓플레이스 또는 물류 경험"
+          ],
+          "why": "웹·앱 서비스 기획 경력 5~6년 차 PM에게 쿠팡에서 이 포지션은 가맹점 관련 제품 전반을 책임지며 대규모 사용자(수십만 가맹점)를 대상으로 전략 수립과 실행을 경험할 수 있는 기회입니다. 폭넓은 이해관계자 협업과 데이터 기반의 빠른 의사결정 환경에서 성장할 수 있어 경력 확장이나 전문성 심화에 적합합니다.",
+          "evidence": [
+            "Coupang Eats is a service by Coupang where we deliver quality food and beverages from restaurants and cafes to your door.",
+            "The Coupang Eats / Rocket Now Merchant Product team builds: Mobile (iOS/Android) and Windows apps for in-store order management Mobile and Web apps for store/menu management In addition, the Merchant Product team builds much of the back-office systems underlying the Eats/Rocket Now business, including the Contract, Settlement, and other internal systems.",
+            "Minimum 5 years of experience in product management, including developing, delivering, and executing on a strong product vision",
+            "As a product manager, you will define and build product serving the hundreds of thousands of restaurants we partner with at Coupang Eats and Rocket Now.",
+            "Own the product vision, strategy, roadmap and KPIs of a specific area of the Merchant experience",
+            "Manage the entire product life cycle from inception to launch, including writing product requirements, defining use cases, and setting success metrics",
+            "Experience in launching consumer-facing products",
+            "E-commerce, marketplace, or logistics experience"
+          ]
+        }
+      }
+    ],
+    "result": "다시 써서 통과 (1회)"
+  },
+  {
+    "id": "gh:8783587002",
+    "company": "크래프톤",
+    "title": "[Global Publishing Div. 1] Franchise PM (5년 이상)",
+    "rounds": [
+      {
+        "attempt": 0,
+        "problems": [],
+        "card": {
+          "summary": "크래프톤 Global Publishing Division 1에서 Franchise PM을 모집하며, 담당 게임 및 IP의 장기 성장 가능성을 분석하고 사업 전략 수립부터 실행까지 프로젝트 전 과정을 관리하는 역할을 수행합니다.",
+          "must": [
+            "게임 산업 내 게임 퍼블리싱, 사업개발(BD), 사업전략, 프로덕트 또는 프로젝트 관리 분야에서 5년 이상의 경력 보유",
+            "다수 이해관계자 참여 프로젝트에서 일정, 리스크, 의사결정 및 액션 아이템 체계적 관리 경험",
+            "불확실하고 복잡한 문제를 구조화하고 우선순위 설정하여 전략과 실행 과제로 전환 가능"
+          ],
+          "nice": [
+            "모바일 게임 프로젝트 개발, 출시, 서비스 PM 관리 경험",
+            "중국 포함 해외 시장 현지 퍼블리셔 또는 개발 파트너 협업 경험"
+          ],
+          "why": "5~6년차 웹·앱 서비스 기획 경력자는 이 공고에서 게임 퍼블리싱과 사업개발 프로젝트를 총괄하는 PM 역할을 확인할 수 있습니다. 사업 전략 수립부터 파트너십 관리, 글로벌 협업까지 폭넓은 업무 범위가 핵심입니다. 게임과 IP 성장, 신규 사업 기회 발굴 능력, 복잡한 문제를 체계적으로 해결하는 역량, 그리고 경영진 설득 문서 작성 능력 등이 중요하므로, 이러한 점을 강조해 경험을 풀어내면 좋겠습니다. 특히 글로벌 퍼블리싱과 다양한 이해관계자 조율 경험은 차별점이 될 것입니다. 또한, 모바일 게임 경험이나 중국어 역량 등 우대사항이 있으니, 관련 경험이 있다면 어필하는 것이 유리합니다.",
+          "evidence": [
+            "Franchise PM은 담당 게임과 IP의 장기적인 성장 가능성을 발굴하고, 이를 구체적인 사업 활동 및 프로젝트로 전환하는 역할입니다.",
+            "시장과 플레이어에 대한 이해를 기반으로 퍼블리싱 전략과 성장 로드맵을 수립하고, 신규 사업과 파트너십의 타당성을 검토하며, 개발 스튜디오·외부 파트너·KRAFTON 내부 조직과 협업하여 주요 프로젝트를 End-to-End로 관리합니다.",
+            "게임 산업 내 게임 퍼블리싱, 사업개발(BD), 사업전략, 프로덕트 또는 프로젝트 관리 분야에서 5년 이상의 경력을 보유하신 분",
+            "다수의 이해관계자가 참여하는 프로젝트에서 일정, 리스크, 의사결정 및 액션 아이템을 체계적으로 관리한 경험이 있으신 분",
+            "불확실하고 복잡한 문제를 구조화하고 우선순위를 설정하여 구체적인 전략과 실행 과제로 전환할 수 있으신 분",
+            "글로벌 개발 스튜디오 및 해외 파트너와 협업할 수 있는 비즈니스 수준의 영어 커뮤니케이션 역량을 보유하신 분",
+            "경영진 및 주요 의사결정자를 대상으로 간결하고 설득력 있는 문서와 보고 자료를 작성할 수 있으신 분",
+            "신규 게임, 신규 사업 또는 파트너십 기회를 발굴하고, 사업성 검토부터 기획과 실행까지 연결해 본 경험이 있으신 분",
+            "개발사 또는 외부 사업 파트너를 발굴·평가하고, 사업 조건 협의와 파트너십 구축 과정에 참여한 경험이 있으신 분",
+            "시장 규모, 경쟁 환경, 사업 모델, 수익·비용 구조 및 주요 리스크를 분석하여 논리적인 Business Case를 작성할 수 있으신 분",
+            "게임의 개발, 출시 및 라이브 서비스 과정과 사업·마케팅·운영 등 주요 퍼블리싱 기능에 대한 이해를 보유하신 분",
+            "게임과 플레이어에 대한 높은 관심을 바탕으로 단기적인 사업 성과와 장기적인 게임 및 IP 가치를 함께 고민할 수 있으신 분",
+            "모바일 게임 프로젝트의 개발, 출시 또는 서비스를 PM으로 관리한 경험",
+            "중국을 포함한 해외 시장에서 현지 퍼블리셔 또는 개발 파트너와 협업한 경험",
+            "비즈니스 수준의 중국어 커뮤니케이션 역량",
+            "게임 IP의 중장기 성장 전략, Franchise 전략 또는 포트폴리오를 수립, 실행한 경험",
+            "신규 타이틀 인큐베이션, 외부 개발, 공동개발 또는 퍼블리싱 프로젝트 경험",
+            "개발사 및 사업 파트너 발굴, RFP·피치 평가, Due Diligence, 계약 협상 또는 파트너 관리 경험",
+            "P&L, 투자 심의, 사업성 평가, 매출 예측 또는 프로젝트 KPI 설계 경험",
+            "IP 라이선싱, 게임 간 콜라보레이션, 브랜드 파트너십 또는 기타 IP 확장 사업 경험",
+            "PC, 콘솔 및 모바일 등 복수 플랫폼의 게임 퍼블리싱 경험",
+            "다문화·다지역·크로스펑셔널 조직에서 협업한 경험"
+          ]
+        }
+      }
+    ],
+    "result": "통과"
+  },
+  {
+    "id": "gh:8146668",
+    "company": "쿠팡",
+    "title": "Senior Product Manager (Advertiser Acquisition Product)",
+    "rounds": [
+      {
+        "attempt": 0,
+        "problems": [],
+        "card": {
+          "summary": "쿠팡 광고 플랫폼팀의 Senior Product Manager로서 광고주 획득과 유지 전략 수립, 광고주 UI 및 고객 경험 설계, 수익 방향 설정, 단기 및 장기 상품 전략 기획, 개발·UX·분석 등 교차 기능 팀 리딩 역할을 수행한다.",
+          "must": [
+            "5년 이상의 제품관리 경험",
+            "여러 이해관계자와 협력하여 목표 달성 가능",
+            "애자일 환경에서 단기 반복 주기로 제품 개선 경험"
+          ],
+          "nice": [
+            "7년 이상의 제품관리 경험",
+            "광고 또는 관련 분야 경험"
+          ],
+          "why": "5~6년차 PM으로서 쿠팡 광고 플랫폼의 광고주 확보 및 유지에 핵심적인 제품 비전 설계와 전략 수립을 직접 주도하는 역할이다. 광고 효과와 고객 경험을 동시에 개선하고, 다양한 이해관계자와 협업하며, 단기 및 장기 목표 달성을 위한 제품 관리 경험이 중요하다. 특히 V1 제품 출시 경험과 애자일 방식에서의 반복적 개선 능력, 그리고 기술적 이해력이 요구된다. 글로벌 분산팀과의 협업 경험이나 영어 소통 능력도 어필하면 경쟁력을 높일 수 있다.",
+          "evidence": [
+            "Product vision design: Design an overall product vision including advertisers’ UI workflow and end-users’ customer experiences, and set monetization directions",
+            "Contribute to improving advertiser performance and simultaneously defend/improve customer experience through advertising",
+            "Collaborate with various stakeholders and advertisers to discover product opportunities",
+            "Define problems and build solutions related to products",
+            "Design product strategies from a long-term perspective",
+            "Manage short-term product backlog to achieve quarterly product/profit goals",
+            "Lead cross-functional teams across development, UX, and analytics",
+            "5+ years of experience in product management",
+            "Ability to collaborate with various stakeholders and effectively achieve goals",
+            "Practical experience in product iteration in an agile environment with a short iteration cycle",
+            "Experience of successfully launching V1 Product or equivalent experience",
+            "Excellent verbal and written communication skills",
+            "Understanding of technical challenges and trade-offs",
+            "7+ years of experience in product management",
+            "Experience in advertising or job-related domains",
+            "Experience working in international environments and globally distributed teams",
+            "English communication skills"
+          ]
+        }
+      }
+    ],
+    "result": "통과"
+  },
+  {
+    "id": "gh:6640388003",
+    "company": "당근",
+    "title": "Product Manager - 광고 (광고 상품)",
+    "rounds": [
+      {
+        "attempt": 0,
+        "problems": [
+          "[코드] 근거 구절 1개가 원문에 없음: 「광고 상품팀은 광고 상품을 기획하고 개선하고 최적화하는 팀이에요.」"
+        ],
+        "card": {
+          "summary": "당근 광고 상품팀은 월간 활성 유저 2,100만 명의 트래픽을 수익화하는 광고 서비스를 운영하며 광고주와 이웃이 함께 성장하는 신뢰 기반 광고 생태계를 만드는 일을 합니다. 광고 상품 기획, 개선, 최적화와 ML 모델 및 광고 운영 도구 개발을 담당합니다.",
+          "must": [
+            "Product Manager(Product Owner) 경력 3년 이상",
+            "퍼포먼스 광고 상품이나 플랫폼 2년 이상 경험",
+            "제품에 대한 강한 오너십과 주도적인 로드맵 주도 능력"
+          ],
+          "nice": [
+            "퍼포먼스 광고 상품 기획부터 출시까지 경험",
+            "기존 광고 상품을 개선해 다음 단계로 끌어올린 경험"
+          ],
+          "why": "5~6년차 웹·앱 서비스 기획자로서 당근 광고 상품팀 PM 역할은 광고 상품의 기획·개선·최적화 전반을 주도하며, ML 모델과 광고 운영 도구 개발에도 관여하는 통합적 경험을 제공합니다. 퍼포먼스 광고에 대한 깊은 이해와 주도적 롤맵 설계 능력이 중요하므로, 광고 상품 전반을 아우르는 기획력과 커뮤니케이션 능력을 어필하면 좋습니다.",
+          "evidence": [
+            "당근은 월간 활성 유저수 2,100만 명의 트래픽을 수익화하는 광고 서비스를 운영하고 있어요.",
+            "광고 상품팀은 광고 상품을 기획하고 개선하고 최적화하는 팀이에요.",
+            "광고의 성과를 높이고, 유저의 정보 효용성을 높이며, 당근의 수익화를 극대화하는 것 을 목표로 일해요.",
+            "Product Manager(Product Owner) 경력 3년 이상이신 분",
+            "퍼포먼스 광고 상품이나 플랫폼을 2년 이상 경험해 보신 분",
+            "제품에 대한 강한 오너십을 가지고 스스로 로드맵을 그리며 주도적으로 일하시는 분",
+            "다양한 이해관계자와 함께 커뮤니케이션하며 프로젝트를 이끌어 본 경험이 있으신 분",
+            "퍼포먼스 광고 상품 전반을 기획하고 출시까지 진행해 본 경험이 있으신 분",
+            "기존 퍼포먼스 광고 상품을 개선하여 다음 단계(stage)로 끌어올려 본 경험이 있으신 분",
+            "광고의 특정 영역에 깊은 전문성을 갖추신 분 (예: 지면 수익화, 전환 추적 도구, 광고 ML, 자동화 서빙 로직, 광고 플랫폼 등) 또는, 한 영역의 깊은 전문성보다는 광고의 여러 영역을 직접 경험하며 광고 상품 전반에 대한 넓은 이해도를 갖추신 분"
+          ]
+        }
+      },
+      {
+        "attempt": 1,
+        "problems": [],
+        "card": {
+          "summary": "당근 광고 상품팀은 월간 2,100만 명의 활성 유저를 대상으로 광고 상품을 기획, 개선, 최적화하여 광고주와 이웃이 함께 성장할 수 있는 신뢰할 수 있는 광고 생태계를 만드는 팀입니다. 퍼포먼스 광고 상품 및 플랫폼에 대한 경험을 가진 Product Manager를 찾고 있습니다.",
+          "must": [
+            "Product Manager(Product Owner) 경력 3년 이상",
+            "퍼포먼스 광고 상품이나 플랫폼 경력 2년 이상",
+            "제품에 대한 강한 오너십과 주도적 로드맵 수립 능력"
+          ],
+          "nice": [
+            "퍼포먼스 광고 상품 기획 및 출시 경험",
+            "광고 ML, 자동화 서빙 로직 등 광고 영역에 대한 전문성 또는 광고 전반에 대한 넓은 이해도"
+          ],
+          "why": "5~6년차 PM에게 이번 공고는 퍼포먼스 광고 상품을 주도적으로 기획하고 개선하는 경험을 어필하기 좋은 기회입니다. 광고 상품의 수익화, 사용자 경험, 광고주 성과 모두를 고려하는 복합적 역할이기에 제품에 대한 강한 오너십과 다양한 이해관계자 조율 경험을 강조하면 좋습니다. 또한 당근의 큰 유저 베이스와 지역 기반 광고 생태계 이해는 차별화된 경쟁력으로 작용할 수 있습니다.",
+          "evidence": [
+            "당근은 월간 활성 유저수 2,100만 명의 트래픽을 수익화하는 광고 서비스를 운영하고 있어요.",
+            "광고주에게는 비즈니스가 성장하는 기쁨을, 이웃에게는 새로운 가치를 발견하는 즐거움을 선물하는 것 — 그 가치 있는 연결을 만드는 것이 우리의 목표예요.",
+            "광고 상품팀은 동네 소상공인부터 중대형 광고주, 광고대행사까지 모두가 당근의 광고를 통해 매일의 성과를 체감할 수 있도록, 광고 상품을 기획하고 개선하고 최적화하는 팀이에요.",
+            "광고 상품팀은 광고의 성과를 높이고, 유저의 정보 효용성을 높이며, 당근의 수익화를 극대화하는 것 을 목표로 일해요.",
+            "Product Manager(Product Owner) 경력 3년 이상이신 분",
+            "퍼포먼스 광고 상품이나 플랫폼을 2년 이상 경험해 보신 분",
+            "제품에 대한 강한 오너십을 가지고 스스로 로드맵을 그리며 주도적으로 일하시는 분",
+            "다양한 이해관계자와 함께 커뮤니케이션하며 프로젝트를 이끌어 본 경험이 있으신 분",
+            "퍼포먼스 광고 상품 전반을 기획하고 출시까지 진행해 본 경험이 있으신 분",
+            "기존 퍼포먼스 광고 상품을 개선하여 다음 단계(stage)로 끌어올려 본 경험이 있으신 분",
+            "광고의 특정 영역에 깊은 전문성을 갖추신 분 (예: 지면 수익화, 전환 추적 도구, 광고 ML, 자동화 서빙 로직, 광고 플랫폼 등)",
+            "또는, 한 영역의 깊은 전문성보다는 광고의 여러 영역을 직접 경험하며 광고 상품 전반에 대한 넓은 이해도를 갖추신 분"
+          ]
+        }
+      }
+    ],
+    "result": "다시 써서 통과 (1회)"
+  },
+  {
+    "id": "gh:8490825",
+    "company": "쿠팡",
+    "title": "Senior Product Manager (Consumer Payments)",
+    "rounds": [
+      {
+        "attempt": 0,
+        "problems": [],
+        "card": {
+          "summary": "쿠팡은 빠르고 신뢰받는 결제 경험을 구축하는 Senior Product Manager를 모집하며, 엔드투엔드 결제 여정을 책임지고, 엔지니어링, 디자인, 데이터, 운영팀과 협력하여 확장 가능한 솔루션을 개발하는 역할이다.",
+          "must": [
+            "제품 또는 기능을 초기 구상부터 출시 및 사후 운영까지 책임지고 성공적으로 이끈 경험이 있음",
+            "고객 문제를 연구, 데이터, 직접 교류를 통해 파악하는 고객 공감 능력 보유",
+            "분석 및 문제 해결 능력이 뛰어나 데이터 기반 의사결정 및 성과 측정 가능"
+          ],
+          "nice": [
+            "소비자 결제, 핀테크, 이커머스 또는 금융 서비스 경험 보유",
+            "한국 결제 생태계에 대한 친숙함"
+          ],
+          "why": "이 직무는 쿠팡의 모든 주문의 핵심인 결제 경험을 총괄하며, 고객이 어떻게 결제하는지, 거래가 얼마나 안정적으로 처리되는지, 그리고 대규모로 위험과 준수를 관리하는 방식을 직접 설계하는 중요한 역할이다. 경력 5~6년차 PM이라면 기술과 금융 인프라가 결합된 복합적인 문제 해결 능력과 고객 중심의 제품 소유 경험을 강조하면 경쟁력이 있으며, 규제와 위험 관리까지 아우르는 통합적 사고가 필요하다는 점을 어필하는 것이 좋다.",
+          "evidence": [
+            "We are looking for a Senior PM to lead key parts of our consumer payments stack.",
+            "Own products spanning the end-to-end payment journey",
+            "Work closely with engineering, product design, data science, and operations teams to build and iterate scalable solutions that improve conversion, reliability, and customer experience.",
+            "Lead product integrations with card issuers, payment gateways, and other payment providers",
+            "Partner with risk, legal, compliance, finance, and operations teams to ensure payment experiences meet regulatory requirements while minimizing unnecessary customer friction.",
+            "A track record of owning and delivering impactful products or features, from concept through launch and post-launch iteration.",
+            "Customer empathy and the ability to identify underlying customer problems through research, data, and direct engagement.",
+            "Strong analytical and problem-solving skills, with the ability to use data to prioritize opportunities and measure outcomes.",
+            "Ability to work effectively with engineering and cross-functional teams on technically complex products and integrations.",
+            "Clear and concise written and verbal communication.(both Korean and English)",
+            "Experience in consumer payments, fintech, e-commerce, or financial services.",
+            "Familiarity with the Korean payments ecosystem.",
+            "Experience improving checkout conversion, payment success, reliability, or provider integrations.",
+            "Experience with fraud prevention, risk controls, and regulatory compliance.",
+            "Payments sit at the heart of every successful order. The decisions you make will directly shape how customers pay on Coupang , how reliably transactions complete, and how effectively we manage risk and compliance at scale."
+          ]
+        }
+      }
+    ],
+    "result": "통과"
+  }
+]

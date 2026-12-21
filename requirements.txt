@@ -1,0 +1,5 @@
+langgraph
+openai
+pydantic
+requests
+python-dotenv
