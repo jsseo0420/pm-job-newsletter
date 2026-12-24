@@ -26,7 +26,7 @@ import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
-from typing import Annotated, TypedDict
+from typing import Literal, Annotated, TypedDict
 
 import requests
 from pydantic import BaseModel, Field
@@ -55,9 +55,9 @@ TIMEOUT = 15
 UA = {"User-Agent": "Mozilla/5.0 (pm-job-newsletter; study project)"}
 KST = timezone(timedelta(hours=9))
 
-# 독자: 취업을 준비하는 웹·앱 서비스 기획자(PM)
-# 수집 단계에서는 "PM일 수도 있는" 공고를 넓게 잡고, 진짜 웹·앱 PM인지는 ② 선별에서 판단한다.
-PM_TITLE = re.compile(r"기획|프로덕트|product\s*(manager|owner|designer)|\bP[MO]\b", re.I)
+# 독자: 취업을 준비하는 웹·앱 PM·서비스 기획자
+# 수집 단계에서는 "PM·서비스 기획일 수도 있는" 공고를 넓게 잡고, 진짜 해당 직무인지는 ② 선별에서 판단한다.
+PM_TITLE = re.compile(r"기획|프로덕트|(product|service|ux)\s*(manager|owner|designer|planner|planning)|\bP[MO]\b", re.I)
 KOREA = re.compile(r"seoul|korea|서울|판교|성남|경기|한국", re.I)
 
 # 소스 ① Greenhouse 공개 채용 API (키 불필요). (보드 이름, 표시할 회사명)
@@ -277,7 +277,7 @@ def collect(s: State):
     by_src = {}
     for it in unique:
         by_src[it["source"]] = by_src.get(it["source"], 0) + 1
-    line = f"① 수집  PM 후보 {len(unique)}건 · {by_src} · Greenhouse 전체 공고 {gh_total}"
+    line = f"① 수집  PM·기획 후보 {len(unique)}건 · {by_src} · Greenhouse 전체 공고 {gh_total}"
     if already:
         line += f" · 이미 보낸 공고 제외 {already}건"
     if notes:
@@ -289,24 +289,30 @@ def collect(s: State):
 
 # ───────────────────────── ② 선별 (한 건씩 점수 매기기) ─────────────────────────
 # 선별 기준 문장:
-#   "웹·앱 서비스의 기획/프로덕트 매니저(PM·PO) 직무이고, 5~6년차 경력자가 지원할 수 있는
+#   "웹·앱 서비스의 PM·PO 또는 서비스 기획 직무이고, 5~6년차 경력자가 지원할 수 있는
 #    경력 조건(최소 요구 6년 이하, 상한이 있으면 5년 이상)인 공고를 적합도 순으로 고른다."
 # 지원 자격은 공고끼리 비교하지 않아도 판단할 수 있어서 '한 건씩 점수 매기기'를 쓴다.
 class JobScore(BaseModel):
-    is_web_app_pm: bool = Field(description="웹·앱 서비스(디지털 프로덕트)의 기획/PM/PO 직무면 true. "
-                                            "운영·CS·재무·물류·마케팅·사업전략·공연·HR·디자이너·시설 PM은 false")
+    role_type: Literal["PM·PO", "서비스 기획", "해당 없음"] = Field(
+        description="직무 구분. 웹·앱 서비스(디지털 프로덕트)의 PM·PO이거나 서비스 기획이면 그 값, 아니면 '해당 없음'")
     role_reason: str = Field(description="직무 판단 근거 한 줄")
     min_years: int | None = Field(description="요구 최소 경력(년). 신입·경력무관이면 0, 공고에 없으면 null")
     max_years: int | None = Field(description="요구 경력 상한(년). 없으면 null")
     years_evidence: str = Field(description="경력 조건이 적힌 원문 구절을 그대로 복사. 없으면 빈 문자열")
-    fit: int = Field(description="5~6년차 웹·앱 PM이 지원하기에 맞는 정도 0~10 (직무가 아니면 0)")
+    fit: int = Field(description="5~6년차 웹·앱 PM·서비스 기획자가 지원하기에 맞는 정도 0~10 (직무가 아니면 0)")
     fit_reason: str = Field(description="적합도 근거 한 줄")
 
 
-SELECT_SYSTEM = """너는 채용공고 큐레이터다. 독자는 웹·앱 서비스 기획 경력 5~6년차로 이직을 준비하는 PM이다.
+SELECT_SYSTEM = """너는 채용공고 큐레이터다. 독자는 웹·앱 서비스 기획 경력 5~6년차로 이직을 준비하는 PM·서비스 기획자다.
 공고 하나를 읽고 칸을 채워라. 공고에 적힌 내용만 근거로 삼는다.
-- 직무: 웹·앱 서비스(디지털 프로덕트)를 기획하고 만드는 PM·PO·서비스 기획자만 해당한다.
-  제목에 PM·기획이 있어도 운영·CS·재무·물류·마케팅·사업전략·공연·HR·시설 프로젝트 관리면 해당하지 않는다.
+- 직무(role_type): 제목이 아니라 실제로 하는 일을 보고 정한다.
+  · "PM·PO": 웹·앱 서비스(디지털 프로덕트)의 방향·로드맵·우선순위를 정하고 만드는 일.
+  · "서비스 기획": 웹·앱이나 그 서비스를 움직이는 내부 시스템(어드민·백오피스 등)의 화면·기능·정책·이용 흐름을
+    기획하는 일. 요구사항 정의, 화면 설계, 정책서 작성, 개발·디자인팀과의 협업이 주 업무면 여기에 해당한다.
+    제목에 PM이 없고 서비스기획·웹기획·앱기획·시스템 기획이라고만 적혀 있어도 된다.
+  · "해당 없음": 디지털 제품을 만들지 않는 일. 제목에 PM·기획이 있어도 사업·전략·재무·상품(MD)·마케팅·공연·HR 기획,
+    운영·CS·물류 관리, 시설 프로젝트 관리, 디자이너는 여기에 해당한다.
+  "PM·PO"와 "서비스 기획"은 똑같이 대우한다. 서비스 기획이라는 이유로 적합도를 낮추지 마라.
 - 경력: 제목과 자격요건에서 요구 연차를 찾아라. 'N년 이상'이면 min_years=N.
   years_evidence에는 그 구절을 공고 원문에서 글자 그대로 복사한다 (요약하거나 번역하지 마라).
 - 적합도: 직무가 맞고 요구 경력이 5~6년차와 잘 맞을수록 높게. 7년 이상·리드·Principal은 낮게, 인턴은 0."""
@@ -339,7 +345,7 @@ def score_one(a: Article) -> dict:
 def decide(rec: dict) -> str:
     """기준 문장을 코드로 옮긴 것. 통과면 "", 탈락이면 이유."""
     lo, hi = READER_YEARS
-    if not rec["is_web_app_pm"]:
+    if rec["role_type"] == "해당 없음":
         return f"직무 아님: {rec['role_reason']}"
     if rec["min_years"] is not None and rec["min_years"] > hi:
         return f"경력 초과: {rec['min_years']}년 이상 요구"
@@ -426,13 +432,13 @@ class Briefing(BaseModel):
     summary: str = Field(description="한 줄 소개: 어떤 서비스에서 무엇을 책임지는 자리인지. 공고에 있는 내용만")
     must: list[str] = Field(description="핵심 자격 최대 3개. 연차를 먼저. 공고의 자격요건에서만")
     nice: list[str] = Field(description="우대사항 최대 2개. 공고에 우대사항이 없으면 빈 목록")
-    why: str = Field(description="5~6년차 웹·앱 PM에게 이 자리가 갖는 의미와 지원 시 어필할 점. 두 문장, 160자 이내. "
+    why: str = Field(description="5~6년차 웹·앱 PM·서비스 기획자에게 이 자리가 갖는 의미와 지원 시 어필할 점. 두 문장, 160자 이내. "
                                  "해석은 되지만 공고에 없는 사실(연봉·복지·숫자·일정) 금지")
     evidence: list[str] = Field(description="summary·must·nice를 쓸 때 근거로 삼은 공고 원문 구절들. "
                                             "글자 그대로 복사 (번역·요약 금지), 항목마다 하나 이상")
 
 
-REPORT_SYSTEM = """너는 PM 채용공고 뉴스레터 에디터다. 독자는 웹·앱 서비스 기획 경력 5~6년차로 이직을 준비하는 PM이다.
+REPORT_SYSTEM = """너는 PM 채용공고 뉴스레터 에디터다. 독자는 웹·앱 서비스 기획 경력 5~6년차로 이직을 준비하는 PM·서비스 기획자다.
 '공고 원문'만 근거로 카드 칸을 채워라. 원문에 없는 내용은 쓰지 않는다.
 모든 칸은 한국어로 쓴다 (회사·제품·직무 이름은 원어 그대로 둬도 된다). 영어 공고면 번역해서 쓴다.
 - summary·must·nice는 사실만. 원문에 없으면 쓰지 말고 칸을 비워 둔다.
@@ -520,7 +526,7 @@ VERIFY_SYSTEM = """너는 채용공고 카드의 사실 검수자다. '공고 �
 사실 오류가 아님 (합격):
 - 영어 원문을 한국어로 옮긴 것, 여러 항목을 묶어 줄인 것
 - why의 해석·의견·조언 ("~을 어필하면 좋다", "~경험을 살릴 기회")
-- why에서 독자(5~6년차 웹·앱 PM)를 가리키는 말
+- why에서 독자(5~6년차 웹·앱 PM·서비스 기획자)를 가리키는 말
 
 problems에는 사실 오류만 적고, 없으면 ok=true와 빈 목록."""
 
@@ -642,9 +648,9 @@ def build_messages(verified: list[Draft]) -> list[str]:
     """머리말 1통 + 카드마다 1통 (한 통에 다 넣으면 4096자를 넘기 쉽다)."""
     today = datetime.now(KST).strftime("%Y-%m-%d")
     if not verified:  # 아무것도 안 보내면 멈춘 건지 소식이 없는 건지 모른다
-        return [f"💼 <b>PM 채용 브리핑 {today}</b>\n\n오늘은 새로 보낼 공고가 없습니다.\n"
+        return [f"💼 <b>PM·서비스 기획 채용 브리핑 {today}</b>\n\n오늘은 새로 보낼 공고가 없습니다.\n"
                 "(선별·검수를 통과한 공고 0건 · 파이프라인은 정상 실행됨)"]
-    head = (f"💼 <b>PM 채용 브리핑 {today}</b>\n5~6년차 웹·앱 PM을 위한 공고 {len(verified)}건\n\n"
+    head = (f"💼 <b>PM·서비스 기획 채용 브리핑 {today}</b>\n5~6년차 웹·앱 PM·서비스 기획자를 위한 공고 {len(verified)}건\n\n"
             + "\n".join(f"{i}. {html.escape(d['item']['company'])} · {html.escape(d['headline'])}"
                         for i, d in enumerate(verified, 1)))
     foot = "\n\n<i>Powered by 취업 사람인</i>" if any(d["item"]["source"] == "사람인" for d in verified) else ""

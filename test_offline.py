@@ -25,7 +25,7 @@ def fake_llm(system, user, schema):
         pm = "Product Manager" in title
         # 일부러 원문에 없는 경력 근거를 지어내서, 코드가 걸러 내는지 시험
         fake_ev = calls["select"] % 7 == 0
-        return nl.JobScore(is_web_app_pm=pm, role_reason="시험", min_years=9 if fake_ev else 3, max_years=None,
+        return nl.JobScore(role_type="PM·PO" if pm else "해당 없음", role_reason="시험", min_years=9 if fake_ev else 3, max_years=None,
                            years_evidence="경력 99년 이상 (지어낸 문장)" if fake_ev else "",
                            fit=8 if pm else 0, fit_reason="시험")
     if schema is nl.Briefing:
@@ -50,6 +50,12 @@ def fake_llm(system, user, schema):
 
 nl.llm = fake_llm
 nl.save_run = lambda name, data: "(시험이라 저장 안 함)"  # 진짜 실행 기록과 섞이지 않게
+
+# 서비스 기획은 PM·PO와 똑같이 통과하고, 다른 기획(전략·재무 등)은 떨어진다
+base = dict(role_reason="", min_years=5, max_years=None, fit=8, fit_reason="")
+assert nl.decide({**base, "role_type": "서비스 기획"}) == nl.decide({**base, "role_type": "PM·PO"}) == ""
+assert nl.decide({**base, "role_type": "해당 없음"}).startswith("직무")
+assert nl.PM_TITLE.search("서비스기획 담당자") and nl.PM_TITLE.search("Service Planner")
 
 print("== 시험 1: 진짜 수집 + 가짜 LLM ==")
 r = nl.graph.invoke({"hours": 24, "log": []})
