@@ -670,14 +670,15 @@ def publish(s: State):
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not (token and chat):
         raise RuntimeError("DRY_RUN=0인데 TELEGRAM_BOT_TOKEN 또는 TELEGRAM_CHAT_ID가 없습니다")
-    for m in msgs:
+    for i, m in enumerate(msgs):  # 0번은 머리말, 1번부터 카드
         r = requests.post(TELEGRAM_API.format(token=token), timeout=TIMEOUT, json={
             "chat_id": chat, "text": m, "parse_mode": "HTML",
             "link_preview_options": {"is_disabled": True}})
         body = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
         if not body.get("ok"):  # 토큰이 로그에 찍히지 않게 응답 설명만 남긴다
             raise RuntimeError(f"텔레그램 전송 실패 {r.status_code}: {body.get('description', '')[:200]}")
-    save_sent([d["item"]["id"] for d in verified])  # 보낸 공고는 내일 수집에서 뺀다
+        if i:  # 카드 한 장마다 기록한다. 중간에 끊겨도 이미 보낸 공고를 다시 보내지 않게
+            save_sent([verified[i - 1]["item"]["id"]])
     return {"log": [f"⑤ 발행  텔레그램 전송 · 공고 {len(verified)}건 · 메시지 {len(msgs)}통"]}
 
 
@@ -705,6 +706,8 @@ graph = build_graph()
 def main():
     if not os.getenv("OPENAI_API_KEY"):
         sys.exit("OPENAI_API_KEY가 없습니다. .env 파일이나 환경 변수에 넣어 주세요.")
+    if not DRY_RUN and not (os.getenv("TELEGRAM_BOT_TOKEN") and os.getenv("TELEGRAM_CHAT_ID")):
+        sys.exit("TELEGRAM_BOT_TOKEN 또는 TELEGRAM_CHAT_ID가 없습니다. 보낼 수 없어서 시작하지 않습니다.")
     result = graph.invoke({"hours": HOURS, "log": []})
     print("\n── 로그 ──")
     for line in result["log"]:

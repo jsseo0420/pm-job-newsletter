@@ -1,29 +1,62 @@
 name: daily-newsletter
 
+# GitHub 예약 실행은 몇 시간씩 늦게 시작될 수 있다 (실제로 7~10시간 늦었다).
+# 그래서 매시간 깨우고, 한국 시간 18시 이후 처음 시작된 실행 하나만 보낸다.
 on:
   schedule:
-    - cron: "0 10 * * *"    # UTC 10:00 = 한국 19:00 (매일 저녁)
-  workflow_dispatch:        # Actions 화면의 Run workflow 버튼
+    - cron: "17 1-14 * * *"   # UTC 01:17~14:17 = 한국 10:17~23:17, 매시간
+  workflow_dispatch:          # Actions 화면의 Run workflow 버튼
     inputs:
       dry_run:
         description: "보내지 않고 출력만 (1) / 실제 발행 (0)"
         default: "1"
 
+permissions:
+  contents: write             # 보낸 공고 기록을 저장소에 다시 올린다
+
+concurrency:
+  group: daily-newsletter     # 두 실행이 겹쳐서 두 번 보내지 않게 줄을 세운다
+  cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 20     # 응답이 없으면 20분 뒤에 멈춘다
+    timeout-minutes: 20       # 응답이 없으면 20분 뒤에 멈춘다
+    env:
+      # 예약 실행은 실제 발행, 버튼 실행은 입력값 (기본 1 = dry run)
+      DRY_RUN: ${{ github.event_name == 'schedule' && '0' || inputs.dry_run }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+        with:
+          ref: main           # 줄 서서 기다린 실행도 최신 발송 기록을 읽게 한다
+      - name: 오늘 보낼 차례인지 확인
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+        run: bash gate.sh >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v7
+        if: steps.gate.outputs.go == 'true'
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - run: python newsletter.py
+      - if: steps.gate.outputs.go == 'true'
+        run: pip install -r requirements.txt
+      - name: 뉴스레터 실행
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          python newsletter.py
+          if [ "$DRY_RUN" = "0" ]; then TZ=Asia/Seoul date +%F > last_sent.txt; fi
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SARAMIN_ACCESS_KEY: ${{ secrets.SARAMIN_ACCESS_KEY }}
-          # 예약 실행은 실제 발행, 버튼 실행은 입력값 (기본 1 = dry run)
-          DRY_RUN: ${{ github.event_name == 'schedule' && '0' || inputs.dry_run }}
+      - name: 보낸 공고 기록 저장
+        if: always() && steps.gate.outputs.go == 'true' && env.DRY_RUN == '0'
+        run: |
+          git config user.name "newsletter-bot"
+          git config user.email "newsletter-bot@users.noreply.github.com"
+          for f in sent_ids.json last_sent.txt; do [ -f "$f" ] && git add "$f"; done
+          git diff --cached --quiet && exit 0
+          git commit -m "보낸 공고 기록 갱신"
+          git pull --rebase origin main
+          git push origin HEAD:main

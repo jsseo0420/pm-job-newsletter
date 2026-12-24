@@ -13,7 +13,7 @@ START → collect → select → report(×공고 수) → verify → publish →
 | `test_offline.py` | 가짜 LLM으로 그래프 흐름·검수·0건인 날을 확인하는 시험 |
 | `test_tamper.py` | 일부러 틀린 카드를 넣어 검수가 잡는지 확인하는 시험 (실제 LLM) |
 | `runs/` | 실제 실행 기록 (선별 점수·탈락 이유, 검수 회차별 문제, 발행 내용) |
-| `.github/workflows/daily.yml` | 매일 19:00(KST) 자동 실행 |
+| `.github/workflows/daily.yml` | 매일 저녁 자동 실행 (매시간 깨워서 18시 이후 첫 실행만 발송, `gate.sh`가 판정) |
 
 ---
 
@@ -114,7 +114,7 @@ PDF에 나온 세 방법(한 번에 비교하기, 예선과 본선, 한 건씩 �
 
 ```mermaid
 flowchart TD
-    START([START · 매일 19:00 KST<br/>GitHub Actions]) --> C
+    START([START · 매일 저녁 18시 이후<br/>GitHub Actions]) --> C
 
     subgraph C["① collect 수집"]
         GH["Greenhouse 공개 API<br/>쿠팡·당근·크래프톤·센드버드·몰로코"]
@@ -244,4 +244,4 @@ flowchart TD
   - 빈틈: 원문 다른 곳에 이미 나오는 숫자로 연차를 바꾸면 코드 검수가 못 잡고 LLM에 의존합니다. 연차는 "숫자 + 년/years" 단위로 묶어서 대조하도록 고치고 싶습니다.
   - 오탐: LLM이 여러 줄짜리 목록을 한 줄로 이어 붙여 인용하면 원문과 글자가 달라져 떨어집니다. LLM 검수도 넓게 번역한 표현을 과장으로 보는 등 깐깐한 편이었습니다. 지금은 1회 다시 쓰기로 넘어가지만, 오탐 비율을 기록해 기준을 조정하고 싶습니다.
 - **💡 문단 길이:** "두 문장"이라고 지시해도 LLM이 길게 써서, 코드로 앞의 두 문장만 자르고 있습니다. 문장 단위로 자르니 내용이 어색하게 끊길 때가 있습니다.
-- **보낸 공고 기록 유지:** GitHub Actions에서 매일 실행할 때 `sent_ids.json`이 다음 실행까지 남도록, 실행 후 커밋하거나 캐시하는 단계를 붙여야 합니다.
+- ~~**보낸 공고 기록 유지**~~ → 제출 뒤 고침: 실행이 끝나면 `sent_ids.json`과 `last_sent.txt`를 저장소에 커밋합니다. GitHub 예약이 7~10시간씩 늦게 시작돼서, 매시간 깨우고 한국 시간 18시 이후 첫 실행만 보내도록 바꿨습니다.
